@@ -1,29 +1,79 @@
-# 4D
-DerivedData/
-Logs/
-Data/
-*.4DD
-*.4DIndx
-*.4DIndy
-*.Match
-*.journal
-Project/Sources/*.4DHash
-userPreferences.*/
-Preferences/Backup/
-Backup/
-Build/
+# .gitignore for a 4D v21 project-mode component
+# Reference: 4D docs, "Project architecture" (Project/architecture.md) and "Components".
+# Patterns use [xX] classes because 4D writes some extensions in lowercase (data.4dd).
 
-# OS / editors
+# --- Per-user and per-machine files -------------------------------------------
+# Editor state: window positions, breakpoints, Silicon compiler intermediate files
+userPreferences.*/
+# Local component paths override (machine-specific)
+environment4d.json
+
+# --- Caches and generated files -----------------------------------------------
+# 4D internal cache, recreated automatically
+Project/DerivedData/
+# Methods and forms deleted from the project
+Project/Trash/
+# Logs (web, debug, backup journal)
+/Logs/
+/Data/Logs/
+
+# --- User settings (may hold users, access rights, backup paths) --------------
+# Only the root Settings folder is ignored: Project/Sources/settings.4DSettings
+# (structure settings, defines the "flex" class store namespace) stays tracked.
+/Settings/
+/Data/Settings/
+!/Project/Sources/settings.4DSettings
+
+# --- Data, backups and journals -----------------------------------------------
+/Data/
+*.4[dD][dD]
+*.4[dD][iI]ndx
+*.4[dD][iI]ndy
+*.[mM]atch
+*.journal
+*.4[bB][kK]
+*.4[bB][lL]
+/Backup/
+
+# --- Compiled and built output ------------------------------------------------
+# Silicon compiler output (macOS) and packed structures
+/Libraries/
+*.4[dD][zZ]
+Compiled Database/
+Final Application/
+/Build/
+
+# --- Dependencies -------------------------------------------------------------
+# Embedded components are installed per project (use dependencies.json instead)
+/Components/
+
+# --- Secrets ------------------------------------------------------------------
+# Web server certificates, private keys, environment files
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+*.pfx
+.env
+.env.*
+
+# --- OS and editors -----------------------------------------------------------
 .DS_Store
+._*
 Thumbs.db
+desktop.ini
 .vscode/
 .idea/
+*.swp
 
-# Tests and tools
+# --- Test tooling (tests/) ----------------------------------------------------
 node_modules/
 __pycache__/
 *.pyc
 tests/tools/cases.json
 tests/tools/package-lock.json
+
+# --- Release artifacts --------------------------------------------------------
 *.zip
 *.bundle
