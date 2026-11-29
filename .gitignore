@@ -1,0 +1,29 @@
+# 4D
+DerivedData/
+Logs/
+Data/
+*.4DD
+*.4DIndx
+*.4DIndy
+*.Match
+*.journal
+Project/Sources/*.4DHash
+userPreferences.*/
+Preferences/Backup/
+Backup/
+Build/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Tests and tools
+node_modules/
+__pycache__/
+*.pyc
+tests/tools/cases.json
+tests/tools/package-lock.json
+*.zip
+*.bundle

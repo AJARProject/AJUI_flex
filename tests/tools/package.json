@@ -1,0 +1,12 @@
+{
+  "name": "ajui-flex-fixture-tools",
+  "private": true,
+  "description": "Generates the AJUI_flex test cases and measures the expected layout in headless Google Chrome.",
+  "scripts": {
+    "cases": "node gen_cases.js cases.json",
+    "measure": "node chrome_measure.js cases.json ../../Resources/fixtures/flex-fixture.json"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.19.0"
+  }
+}

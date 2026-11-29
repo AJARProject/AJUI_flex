@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="AJUI_flex" uuid="478D1B6ACF4F4DE8BD47F9CED69BF444" collation_locale="en">
+	<schema name="DEFAULT_SCHEMA"/>
+	<base_extra package_name="AJUI_flex" structure_file_name="AJUI_flex" data_file_path=":AJUI_flex.4DD"/>
+</base>

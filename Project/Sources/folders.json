@@ -1,0 +1,24 @@
+{
+	"AJUI_flex": {
+		"methods": [
+			"FlexLayout_demo",
+			"FlexLayout_demoNested",
+			"FlexEngine_runFixture",
+			"FlexEngine_bench"
+		],
+		"forms": [
+			"FlexDemo",
+			"FlexDemoNested"
+		]
+	},
+	"_private": {
+		"methods": [
+			"FlexLayout_formObjects",
+			"FlexDemo_onControl",
+			"FlexDemo_refresh",
+			"FlexDemo_next",
+			"FlexDemoNested_onControl",
+			"FlexBench_tree"
+		]
+	}
+}
