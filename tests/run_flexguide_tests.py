@@ -29,6 +29,7 @@ def xlf_table(lang):                      # 4D charge tous les .xlf du dossier .
         LOADED[lang] = t
     return LOADED[lang]
 m.MULTIWORD += ["localized string", "replace string"]
+m.EXTFN["lowercase"] = lambda t: t.lower()   # Lowercase (docs/commands-legacy/lowercase.md), absent de mini4d
 m.EXTFN["localized string"] = lambda key: xlf_table(LANG["code"]).get(key, "")
 m.EXTFN["replace string"] = lambda src, old, new: src.replace(old, new)
 def load(path): return m.Interp(m.Klass(path))
@@ -381,6 +382,44 @@ check(_g.startswith('//%attributes = {"shared":true}') and "Until (Not($state.re
 _all = "".join(open(os.path.join(d, f), encoding="utf-8").read() for d in (SRC + "Methods", SRC + "Classes", SRC + "Forms/FlexGuide") for f in os.listdir(d) if f.startswith("FlexGuide") or f.startswith("FlexLayout_guide") or f == "method.4dm")
 check(not re.search(r"cs\.flex\b|FlexDemo_menuBar|FlexDemo_place|Alignment", _all), "aucune référence à cs.flex, Alignment ou aux méthodes de l'application")
 print("8. composant autonome, rouverture de langue : OK" if not fails else "8. ECHEC")
+
+# ============ 9. langue mémorisée : lecture, écriture, repli, valeur invalide (logique pure ; E/S fichier : voir docs) ============
+S = new_state()
+R = lambda stored, system: call(S, "resolveLanguage", stored, system)
+for lg in ["fr", "en", "it", "de", "es"]:
+    check(R({"language": lg}, "fr") == lg, "langue mémorisée %s utilisée (même si le système dit fr)" % lg)
+    check(R({"language": lg}, "xx") == lg, "langue mémorisée %s utilisée (système inconnu)" % lg)
+check(R({"language": "DE"}, "en") == "de", "code mémorisé en majuscules accepté")
+# repli : fichier absent / illisible (Null), puis langue de 4D, puis fr
+check(R(None, "it") == "it", "fichier absent : langue de Get database localization")
+check(R(None, "ES") == "es", "fichier absent : code système en majuscules")
+check(R(None, "ja") == "fr", "fichier absent, système non géré : fr")
+check(R(None, "") == "fr", "fichier absent, système vide : fr")
+# valeurs invalides : mêmes replis
+for bad in [{"language": "xx"}, {"language": ""}, {"language": 5.0}, {"language": None}, {"language": ["de"]}, {"lang": "de"}, {}, "de", 3.0, [], ["de"], True]:
+    check(R(bad, "en") == "en", "valeur invalide %r : repli sur la langue du système" % (bad,))
+    check(R(bad, "ja") == "fr", "valeur invalide %r : repli sur fr" % (bad,))
+# écriture : texte JSON ; aller-retour écriture -> lecture (json.loads joue le rôle de JSON Parse)
+for lg in ["fr", "en", "it", "de", "es"]:
+    txt = call(S, "languagePreference", lg)
+    check(json.loads(txt) == {"language": lg}, "texte écrit pour %s : %r" % (lg, txt))
+    check(R(json.loads(txt), "fr") == lg, "aller-retour %s" % lg)
+check(json.loads(call(S, "languagePreference", "FR")) == {"language": "fr"}, "code FR : écrit en minuscules")
+for bad in ["auto", "xx", "", "fra"]:
+    check(call(S, "languagePreference", bad) == "", "code %r : rien n'est écrit" % bad)
+# fichier corrompu (texte non JSON) : FlexGuide_prefsRead renvoie Null (Try) -> repli
+for corrupt in ["", "{", "pas du json", "[1,2"]:
+    try: val = json.loads(corrupt)
+    except ValueError: val = None
+    check(R(val, "de") == "de", "fichier corrompu %r : repli sur la langue du système" % corrupt)
+# sources des méthodes d'E/S (non exécutables dans mini4d) : commandes documentées, Try, erreurs ignorées
+pf = _m("FlexGuide_prefsFile"); pr = _m("FlexGuide_prefsRead"); pw = _m("FlexGuide_prefsWrite"); lg_ = _m("FlexGuide_language"); gd = _m("FlexLayout_guide")
+check("Folder(fk user preferences folder; *)" in pf and ".file(\"AJUI_flex/FlexGuide.json\")" in pf, "prefsFile : Folder(fk user preferences folder; *) (le * est obligatoire depuis un composant)")
+check("Try($file.getText())" in pr and "Try(JSON Parse($text))" in pr and "$file.exists" in pr, "prefsRead : exists, getText et JSON Parse sous Try")
+check("$file.parent.create()" in pw and "Try($file.setText($text))" in pw and "languagePreference($code)" in pw, "prefsWrite : parent.create, setText sous Try, texte validé")
+check("FlexGuide_prefsWrite($code)" in lg_ and lg_.index("\tFlexGuide_prefsWrite") < lg_.index("\tCANCEL"), "FlexGuide_language écrit la préférence avant CANCEL")
+check("resolveLanguage(FlexGuide_prefsRead(); $system)" in gd and "SET DATABASE LOCALIZATION($code; *)" in gd and gd.index("SET DATABASE LOCALIZATION") < gd.index("Open form window"), "FlexLayout_guide applique la langue mémorisée avant d'ouvrir la fenêtre")
+print("9. langue mémorisée (lecture, écriture, repli, valeurs invalides) : OK" if not fails else "9. ECHEC")
 
 print("\n%d contrôles, %d échec(s)" % (checks, fails))
 sys.exit(1 if fails else 0)

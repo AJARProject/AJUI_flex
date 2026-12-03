@@ -7,6 +7,8 @@ Added
   properties (20 topics, 89 values, five languages fr/en/it/de/es via `Resources/<lang>.lproj/FlexGuide.xlf`,
   language popup next to Topic / Value). Class `FlexGuideState`; `tools/` (form and XLIFF generators, checker);
   `tests/run_flexguide_tests.py`; docs `flexguide.md` (fr, en).
+- FlexGuide remembers the language chosen in its popup (`FlexGuide.json` in the user preferences folder, via
+  `Folder(fk user preferences folder; *)`); missing or invalid file falls back to the 4D language, then `fr`.
 - Not run in 4D yet (validated in mini4d only). The engine (`FlexEngine`, `FlexLayout`) is unchanged.
 
 ## 0.2.0 — 2026-11-29

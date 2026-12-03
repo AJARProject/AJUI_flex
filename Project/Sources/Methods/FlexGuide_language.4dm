@@ -13,6 +13,7 @@ Else
 	SET DATABASE LOCALIZATION($code; *)
 End if 
 If (OK=1)
+	FlexGuide_prefsWrite($code)  // mémorise le choix ("auto" et les codes inconnus ne sont pas écrits)
 	Form.reopen:=True  // lu par FlexLayout_guide après la fin du DIALOG
 	CANCEL  // ferme le dialogue courant (l'ancienne fenêtre)
 End if 

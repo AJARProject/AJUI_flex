@@ -24,7 +24,10 @@
 			"FlexGuide_onControl",
 			"FlexGuide_refresh",
 			"FlexGuide_language",
-			"FlexGuide_place"
+			"FlexGuide_place",
+			"FlexGuide_prefsFile",
+			"FlexGuide_prefsRead",
+			"FlexGuide_prefsWrite"
 		]
 	}
 }

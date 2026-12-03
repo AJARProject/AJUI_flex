@@ -110,7 +110,7 @@ for i, (n1, a) in enumerate(left_col):
         l2, t2, r2, b2 = b["left"], b["top"], b["left"] + b["width"], b["top"] + b["height"]
         if l1 < r2 and l2 < r1 and t1 < b2 and t2 < b1:
             err("%s chevauche %s ([%d,%d %d,%d] / [%d,%d %d,%d])" % (n1, n2, l1, t1, r1, b1, l2, t2, r2, b2))
-for f in ("FlexLayout_guide", "FlexGuide_language", "FlexGuide_onControl", "FlexGuide_refresh"):
+for f in ("FlexLayout_guide", "FlexGuide_prefsFile", "FlexGuide_prefsRead", "FlexGuide_prefsWrite", "FlexGuide_language", "FlexGuide_onControl", "FlexGuide_refresh"):
     if not os.path.isfile(os.path.join(SRC, "Methods", f + ".4dm")): err("méthode absente : " + f)
 launcher = open(os.path.join(SRC, "Methods", "FlexLayout_guide.4dm"), encoding="utf-8").read()
 if '"shared":true' not in launcher.splitlines()[0]: err("FlexLayout_guide doit être une méthode partagée (attributs : shared)")
