@@ -52,6 +52,7 @@ See [Compatibility](docs/en/compatibility.md) for details.
 - [Examples](docs/en/examples.md): toolbar, wrapping grid, nested layout, percentages
 - [Demos](docs/en/demos.md)
 - [FlexGuide](docs/en/flexguide.md): interactive guide to the supported properties (`FlexLayout_guide`, five languages)
+- [Reducing the footprint](docs/en/footprint-reduction.md): options to shrink the built component (guide only, nothing implemented)
 - [Testing](docs/en/testing.md): Chrome-measured fixture, mini4d
 - [Benchmark](docs/en/benchmark.md)
 - [Limitations](docs/en/limitations.md): differences from CSS

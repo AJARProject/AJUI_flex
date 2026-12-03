@@ -53,6 +53,7 @@ Détails dans [Compatibilité](docs/fr/compatibility.md).
 - [Exemples](docs/fr/examples.md) : barre d'outils, grille, mise en page imbriquée, pourcentages
 - [Démos](docs/fr/demos.md)
 - [FlexGuide](docs/fr/flexguide.md) : guide interactif des propriétés prises en charge (`FlexLayout_guide`, cinq langues)
+- [Réduire l'empreinte](docs/fr/reduire-empreinte.md) : options pour alléger le composant généré (guide seulement, rien d'implémenté)
 - [Tests](docs/fr/testing.md) : fixture mesurée dans Chrome, mini4d
 - [Mesures de performances](docs/fr/benchmark.md)
 - [Limites](docs/fr/limitations.md) : différences avec CSS

@@ -3,6 +3,7 @@
 ## Unreleased
 
 Added
+- Documentation only: guide to reducing the built component's footprint (`docs/en/footprint-reduction.md`, `docs/fr/reduire-empreinte.md`): sized inventory, what the 4D v21 docs say and do not say, options A to D, how to measure. No code or file moved.
 - `FlexGuide` form and shared method `FlexLayout_guide`: an interactive guide to the supported flexbox
   properties (20 topics, 89 values, five languages fr/en/it/de/es via `Resources/<lang>.lproj/FlexGuide.xlf`,
   language popup next to Topic / Value). Class `FlexGuideState`; `tools/` (form and XLIFF generators, checker);
