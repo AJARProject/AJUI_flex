@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Added
+- Documentation only: guide to reducing the built component's footprint (`docs/en/footprint-reduction.md`, `docs/fr/reduire-empreinte.md`): sized inventory, what the 4D v21 docs say and do not say, options A to D, how to measure. No code or file moved.
+- `FlexGuide` form and shared method `FlexLayout_guide`: an interactive guide to the supported flexbox
+  properties (20 topics, 89 values, five languages fr/en/it/de/es via `Resources/<lang>.lproj/FlexGuide.xlf`,
+  language popup next to Topic / Value). Class `FlexGuideState`; `tools/` (form and XLIFF generators, checker);
+  `tests/run_flexguide_tests.py`; docs `flexguide.md` (fr, en).
+- FlexGuide remembers the language chosen in its popup (`FlexGuide.json` in the user preferences folder, via
+  `Folder(fk user preferences folder; *)`); missing or invalid file falls back to the 4D language, then `fr`.
+- Not run in 4D yet (validated in mini4d only). The engine (`FlexEngine`, `FlexLayout`) is unchanged.
+
 ## 0.2.0 — 2026-11-29
 
 Added
