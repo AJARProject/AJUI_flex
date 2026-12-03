@@ -3,12 +3,14 @@
 		"methods": [
 			"FlexLayout_demo",
 			"FlexLayout_demoNested",
+			"FlexLayout_guide",
 			"FlexEngine_runFixture",
 			"FlexEngine_bench"
 		],
 		"forms": [
 			"FlexDemo",
-			"FlexDemoNested"
+			"FlexDemoNested",
+			"FlexGuide"
 		]
 	},
 	"_private": {
@@ -18,7 +20,11 @@
 			"FlexDemo_refresh",
 			"FlexDemo_next",
 			"FlexDemoNested_onControl",
-			"FlexBench_tree"
+			"FlexBench_tree",
+			"FlexGuide_onControl",
+			"FlexGuide_refresh",
+			"FlexGuide_language",
+			"FlexGuide_place"
 		]
 	}
 }
