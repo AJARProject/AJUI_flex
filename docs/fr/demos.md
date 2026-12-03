@@ -2,13 +2,17 @@
 
 [← README](../../README.fr.md) · [English](../en/demos.md)
 
-Les deux démos sont des méthodes partagées, exécutables depuis le projet hôte.
+Les démos et le guide sont des méthodes partagées, exécutables depuis le projet hôte.
 
 ## FlexLayout_demo (un niveau)
 
 Ouvre `FlexDemo` : un conteneur et six boutons, avec des boutons qui font défiler les valeurs de
 `direction`, `wrap`, `justifyContent`, `alignItems`, `alignContent`, `gap`, et `grow` sur un
 élément. Redimensionner la fenêtre pour voir le retour à la ligne et l'alignement réagir.
+
+## FlexLayout_guide (guide interactif)
+
+Ouvre `FlexGuide`, un guide interactif de 20 thèmes sur les propriétés prises en charge, en cinq langues. Voir [FlexGuide](flexguide.md).
 
 ## FlexLayout_demoNested (imbriqué)
 

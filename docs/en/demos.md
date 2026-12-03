@@ -2,13 +2,17 @@
 
 [← README](../../README.md) · [Français](../fr/demos.md)
 
-Both demos are shared methods and can be run from the host project. Their labels are in French.
+The demos and the guide are shared methods and can be run from the host project. Their labels are in French.
 
 ## FlexLayout_demo (single level)
 
 Opens `FlexDemo`: a container and six buttons, with buttons that cycle through the values of
 `direction`, `wrap`, `justifyContent`, `alignItems`, `alignContent`, `gap`, and `grow` on one
 item. Resize the window to see wrapping and alignment react.
+
+## FlexLayout_guide (interactive guide)
+
+Opens `FlexGuide`, a 20-topic interactive guide to the supported properties, in five languages. See [FlexGuide](flexguide.md).
 
 ## FlexLayout_demoNested (nested layout)
 

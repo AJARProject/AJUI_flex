@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+Added
+- `FlexGuide` form and shared method `FlexLayout_guide`: an interactive guide to the supported flexbox
+  properties (20 topics, 89 values, five languages fr/en/it/de/es via `Resources/<lang>.lproj/FlexGuide.xlf`,
+  language popup next to Topic / Value). Class `FlexGuideState`; `tools/` (form and XLIFF generators, checker);
+  `tests/run_flexguide_tests.py`; docs `flexguide.md` (fr, en).
+- Not run in 4D yet (validated in mini4d only). The engine (`FlexEngine`, `FlexLayout`) is unchanged.
+
 ## 0.2.0 — 2026-11-29
 
 Added

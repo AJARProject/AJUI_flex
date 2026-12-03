@@ -52,6 +52,7 @@ Détails dans [Compatibilité](docs/fr/compatibility.md).
 - [Propriétés](docs/fr/properties.md) : propriétés prises en charge, comparées à CSS
 - [Exemples](docs/fr/examples.md) : barre d'outils, grille, mise en page imbriquée, pourcentages
 - [Démos](docs/fr/demos.md)
+- [FlexGuide](docs/fr/flexguide.md) : guide interactif des propriétés prises en charge (`FlexLayout_guide`, cinq langues)
 - [Tests](docs/fr/testing.md) : fixture mesurée dans Chrome, mini4d
 - [Mesures de performances](docs/fr/benchmark.md)
 - [Limites](docs/fr/limitations.md) : différences avec CSS
@@ -65,6 +66,7 @@ Project/            projet 4D (le composant : classes, méthodes, formulaires)
 Resources/fixtures/ fixture de référence utilisée par FlexEngine_runFixture
 docs/en, docs/fr    documentation
 tests/              interpréteur mini4d et scripts de test (Python)
+tools/              générateurs et vérificateur du formulaire FlexGuide et de ses traductions (Python)
 tests/tools/        génération de la fixture et mesure dans Chrome (Node.js)
 ```
 
