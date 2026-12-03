@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-03
 
 Added
 - Documentation only: guide to reducing the built component's footprint (`docs/en/footprint-reduction.md`, `docs/fr/reduire-empreinte.md`): sized inventory, what the 4D v21 docs say and do not say, options A to D, how to measure. No code or file moved.
